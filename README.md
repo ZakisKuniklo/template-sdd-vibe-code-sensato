@@ -1,3 +1,5 @@
+![Template SDD — Vibe Code Sensato](./assets/banner-sdd.jpg)
+
 # Template SDD — Vibe Code Sensato
 
 > Metodologia estruturada e template pronto para uso de **SDD (*Specification-Driven Development*)** com agentes de IA — projetado para criar sistemas com disciplina de engenharia, separação de papéis e controle de contexto, sem abrir mão da agilidade.
@@ -72,6 +74,8 @@ O repositório mantém separação estrita entre o pacote reutilizável e a docu
 │   ├── STATUS.md                      # Painel de status da construção do template
 │   └── sessoes/                       # Histórico aberto das sessões de design e validação
 ├── .agents/skills/                    # Skills locais (encerrar e retomar) usadas neste repo
+├── assets/
+│   └── banner-sdd.jpg                 # Banner ilustrativo do cabeçalho deste README
 ├── .gitattributes
 ├── .gitignore
 ├── LICENSE
@@ -153,6 +157,14 @@ Para entender as decisões de engenharia, regras de entrevista, portões de bloq
 | [especificacao_auditoria_qa.md](./Documentos/especificacao_auditoria_qa.md) | Auditoria independente de QA, testes `Red`, segurança (`VUL-xx`) e UX (Fase 3.3) |
 | [especificacao_template_e_skills.md](./Documentos/especificacao_template_e_skills.md) | Arquitetura do `Template/`, Torre de Controle (`init-projeto`) e catálogo completo |
 | [STATUS.md](./Documentos/STATUS.md) | Histórico de decisões consolidadas e status da construção do template |
+
+---
+
+## Inspiração e Créditos
+
+A construção desta metodologia e deste template foi inspirada no **Professor Gustavo Guanabara** e nos ensinamentos compartilhados na sua live sobre desenvolvimento estruturado com IA:
+
+* **Live de inspiração:** [Assista no YouTube — Live do Professor Gustavo Guanabara](https://www.youtube.com/watch?v=fQgaISS2xMk)
 
 ---
 
