@@ -2,7 +2,9 @@
 
 * **Versão:** 1.0
 * **Data:** YYYY-MM-DD
+* **Origem:** Novo Projeto | Projeto Convertido (`Docs/CONTEXTO_CONVERSAO.md`)
 * **Perfil do Projeto:** Enxuto | Completo
+* **Pasta do Código-Fonte (Repositório Git):** `./<nome-do-repositorio>/` *(repositório Git isolado — ignora `Docs/` e `.agents/`)*
 * **Referências:** [BRD.md](./BRD.md) (v1.0) | [PRD.md](./PRD.md) (v1.0 ou Dispensado conforme Seções 8.4 e 13 do BRD)
 * **Outros Documentos Analisados:** [listar arquivos adicionais lidos, ou "Nenhum"]
 * **Status:** Em Revisão | Aprovado
@@ -53,21 +55,25 @@ flowchart LR
 * **Convenções de Código e Qualidade:** tipagem, linting/formatação e regras de nomenclatura.
 
 ## 6. Estrutura de Pastas e Componentes
-<!-- [Obrigatória] -->
+<!-- [Obrigatória] Separar explicitamente o workspace SDD (fora do Git do produto) e a pasta dedicada do código-fonte (./<nome-do-repositorio>/, onde git init é inicializado). Em projetos convertidos, indicar [Baseline], [Parcial / Ajuste] ou [A Construir] em cada COMP-xx. -->
 ```text
-projeto/
-├── src/
-│   └── ...
-└── tests/
-    └── ...
+<workspace-sdd>/                 # Fora do Git do produto
+├── AGENTS.md / .agents/         # Governança e skills SDD
+├── Docs/                        # Documentação SDD (BRD, PRD, TRD, PLANO, STATUS, sessoes, auditorias)
+└── <nome-do-repositorio>/       # Repositório Git exclusivo do código-fonte (git init aqui dentro)
+    ├── .git/
+    ├── .gitignore
+    ├── README.md                # README técnico do repositório de código
+    ├── src/
+    └── tests/
 ```
 
 | ID | Componente / Módulo | Caminho Previsto | Responsabilidade | Origem (RF / TEL / FLX / RN) |
 | :--- | :--- | :--- | :--- | :--- |
-| COMP-01 | ... | ... | ... | RF-01, TEL-01, RN-01 |
+| COMP-01 | ... | `./<nome-do-repositorio>/src/...` | ... | RF-01, TEL-01, RN-01 |
 
 ## 7. Modelo de Dados e Persistência
-<!-- [Obrigatória se houver persistência — omitir se o sistema não persistir dados] -->
+<!-- [Obrigatória se houver persistência — omitir se o sistema não persistir dados. Em projetos convertidos, indicar se cada entidade é [Baseline], [Ajuste] ou [Nova].] -->
 ### ENT-01: [Nome da Entidade]
 * **Campos principais:** `id`, `...` (tipo, obrigatoriedade, índices e restrições)
 * **Relacionamentos:** ...
@@ -77,35 +83,36 @@ projeto/
 * **Migrações, Concorrência e Backup:** <!-- [Completo — omitir no Enxuto se não aplicável] --> ...
 
 ## 8. Contratos de API e Integrações Externas
-<!-- [Obrigatória se houver APIs/Integrações — omitir se não aplicável] -->
+<!-- [Obrigatória se houver APIs/Integrações — omitir se não aplicável. Em projetos convertidos, indicar se cada contrato é [Baseline], [Ajuste] ou [Novo].] -->
 | ID | Tipo (Interna / Externa) | Endpoint / Serviço | Propósito | Autenticação | Contingência / Erro | Origem (RF / TEL / RN) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | INT-01 | ... | ... | ... | ... | ... | RF-01, TEL-01 |
 
 ## 9. Segurança Base Estrutural e Fronteira Pós-MVP
-<!-- [Obrigatória] Definir apenas a linha de base estrutural para a v1; hardening aprofundado fica para a Fase 3.3 (iterações pós-primeira versão). -->
+<!-- [Obrigatória] Definir apenas a linha de base estrutural para a v1; hardening aprofundado (VUL-xx) fica para a Fase 3.3 (/auditoria-qa). Se houver alerta de controle base na Seção 7 do dossiê de conversão, registrar a correção sem expor segredos. -->
 * **Autenticação e Sessão:** ...
 * **Autorização:** como a matriz de permissões (`PER-xx`) do PRD/BRD será aplicada no código.
 * **Controles Base (`SEC-xx`):**
-  * `SEC-01`: gestão de segredos exclusivamente via variáveis de ambiente (`.env` fora do Git).
+  * `SEC-01`: gestão de segredos exclusivamente via variáveis de ambiente (`.env` fora do Git dentro de `./<nome-do-repositorio>/`).
   * `SEC-02`: validação estrutural de entradas na fronteira da aplicação.
   * `SEC-03`: proteção básica de dados sensíveis e não exposição de segredos/PII em logs.
-* **Escopo Reservado para Iterações Pós-Primeira Versão (Fase 3.3):** hardening avançado, varredura de vulnerabilidades, políticas finas de proteção e auditoria aprofundada de segurança e UX após o MVP funcional.
+* **Escopo Reservado para Iterações Pós-Primeira Versão (Fase 3.3 — `/auditoria-qa`):** hardening avançado, varredura de vulnerabilidades (`VUL-xx`), políticas finas de proteção e auditoria aprofundada de segurança e UX após o MVP funcional.
 
 ## 10. Estratégia de Testes e Validação
-<!-- [Obrigatória] -->
+<!-- [Obrigatória] Todos os comandos devem ser executados a partir de ./<nome-do-repositorio>/. -->
 * **Testes Unitários:** o que será coberto (especialmente `RN-xx`).
-* **Testes de Integração / E2E:** como os Critérios de Aceite BDD de sucesso e erro (**`CA-xx.x`**) e o *Definition of Done* de Produto (no Completo) — ou fluxos da Seção `8.4` do BRD — serão verificados.
-* **Comandos padrão de verificação:**
+* **Testes de Integração / E2E:** como os Critérios de Aceite BDD de sucesso e erro (**`CA-xx.x`**, incluindo cenários de **`Baseline`** contra regressão) e o *Definition of Done* de Produto (no Completo) — ou fluxos da Seção `8.4` do BRD — serão verificados.
+* **Comandos padrão de verificação (em `./<nome-do-repositorio>/`):**
   * Build: `...`
   * Lint / Typecheck: `...`
   * Testes: `...`
 
-## 11. Ambiente, Configuração e Deploy
+## 11. Ambiente, Configuração, Git e Deploy
 <!-- [Obrigatória — detalhada no Completo] -->
+* **Repositório Git e Isolamento da Documentação:** `git init` inicializado exclusivamente dentro de `./<nome-do-repositorio>/`, ignorando `Docs/`, `.agents/`, `AGENTS.md`, `GEMINI.md` e `CLAUDE.md`; `./<nome-do-repositorio>/README.md` dedicado ao código-fonte *(ou estratégia acordada caso projeto legado possua `.git/` na raiz)*.
 * **Variáveis de ambiente necessárias (nomes e finalidade — NUNCA valores reais):**
   * `VAR_EXEMPLO`: finalidade da variável.
-* **Como executar localmente:** passo a passo de setup e execução.
+* **Como executar localmente (a partir de `./<nome-do-repositorio>/`):** passo a passo de setup e execução.
 * **Estratégia de build, deploy e CI/CD:** ...
 
 ## 12. Observabilidade e Tratamento de Erros
@@ -128,4 +135,5 @@ projeto/
 <!-- [Obrigatória] -->
 * **Aprovado por:** [Usuário] em YYYY-MM-DD
 * **Sincronização com BRD/PRD:** Sem alterações necessárias | `Docs/PRD.md` e/ou `Docs/BRD.md` atualizados em YYYY-MM-DD
-* **Próxima etapa:** Plano de Implantação (`plano-implantacao` — Fase 3.1)
+* **Fechamento de Lacunas de Conversão (`CONV-xx`):** Não aplicável (Projeto Novo) | Todas as `CONV-xx` de `/spec-trd` resolvidas
+* **Próxima etapa:** Plano de Implantação (`/plano-implantacao` — Fase 3.1) | Auditoria de Baseline (`/auditoria-qa` — Projeto Convertido em Produção)

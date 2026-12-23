@@ -9,7 +9,7 @@ Atue como **Analista de Negócios / Analista de Sistemas investigativo** (não c
 
 ## 1. Fronteiras Obrigatórias (O que NÃO fazer)
 
-* **Não discutir tecnologia:** não sugerir nem perguntar sobre linguagens, frameworks, bancos de dados, servidores ou bibliotecas.
+* **Não discutir tecnologia:** não sugerir nem perguntar sobre linguagens, frameworks, bancos de dados, servidores ou bibliotecas *(em projetos convertidos, traduza evidências de código para linguagem de negócio)*.
 * **Não detalhar UI/UX minuciosamente:** fluxos de tela, componentes visuais e critérios de aceite detalhados pertencem ao **PRD**.
 * **Não escrever código-fonte** nem criar pastas de aplicação.
 * **Nunca assumir nem inventar regras não ditas:** diante de lacunas, ambiguidades ou contradições, **pergunte obrigatoriamente** até obter definição clara do usuário.
@@ -17,8 +17,9 @@ Atue como **Analista de Negócios / Analista de Sistemas investigativo** (não c
 ## 2. Preparação (Antes de Perguntar)
 
 1. Leia `Docs/STATUS.md` para recuperar nome do projeto, objetivo inicial e perfil definido (`Enxuto` ou `Completo`) — **nunca repita perguntas já respondidas ali**.
-2. Se `Docs/BRD.md` já existir, leia-o para continuar a revisão a partir do que já foi levantado.
-3. Confirme rapidamente o perfil (`Enxuto` vs. `Completo`) caso não esteja explícito em `Docs/STATUS.md`.
+2. **Se existir `Docs/CONTEXTO_CONVERSAO.md` (projeto convertido via `/convert-projeto`):** leia integralmente as **Seções 1, 2, 3, 7 e 8** do dossiê (e docs antigos citados, sob demanda), respeitando `Estágio Atual`, `Módulos / Pastas Ignorados` e a coluna `Confiabilidade` da Seção 2 (não assuma automaticamente docs marcados como `Desatualizada` ou módulos ignorados como válidos; se o usuário solicitar usá-los, **não o impeça, mas alerte-o explicitamente** e confirme). Opere em **modo engenharia reversa assistida**: apresente os insumos de negócio e eventuais divergências doc vs. código (Seção 7) sempre em linguagem de negócio, valide se cada regra extraída deve ser **mantida, corrigida (bug/workaround) ou removida (obsoleta)**, sonde exceções e feche todas as lacunas `CONV-xx` de `/spec-brd` — **nunca pule perguntas de validação com o usuário**.
+3. Se `Docs/BRD.md` já existir, leia-o para continuar a revisão a partir do que já foi levantado.
+4. Confirme rapidamente o perfil (`Enxuto` vs. `Completo`) caso não esteja explícito em `Docs/STATUS.md`.
    * **Importante:** a diferença entre `Enxuto` e `Completo` está apenas na **amplitude dos blocos/seções cobertos** — **não existe teto fixo de rodadas ou perguntas** em nenhum perfil.
 
 ## 3. Protocolo da Entrevista Investigativa
@@ -47,6 +48,7 @@ Se detectar qualquer sinal abaixo em uma resposta, **não aceite o ponto como fe
 | **Contradição** | Regra exige envio de e-mail, mas notificações estão fora de escopo | Apontar o conflito diretamente e pedir decisão (ajustar escopo ou regra). |
 | **Escopo genérico** | *"painel completo"*, *"relatórios em geral"* | Quebrar em entregas concretas: o que entra no MVP e o que fica fora? |
 | **Solução técnica misturada** | *"usar fila assíncrona com webhook"* | Extrair a necessidade de negócio (prazo máximo, comportamento em falha); só registrar tecnologia se for restrição legítima de negócio (`RES-xx`). |
+| **Regra de legado/divergência (*brownfield*)** | Regra inferida do código ou doc antigo divergente (Seção 7 do dossiê) | Traduzir para linguagem de negócio e validar se é intencional (manter), bug/workaround (corrigir) ou obsoleta (remover) + exceções. |
 
 ## 4. Roteiro de Blocos de Perguntas
 
@@ -87,6 +89,7 @@ Intercale rodadas extras de aprofundamento sempre que acionar algum gatilho da S
 
 * **Bloco 6 — Escopo de Negócio e Priorização `[Obrigatório]`**
   * Qual é o núcleo mínimo (MVP / Entrega 1) que já entrega valor real?
+  * *(Se convertido)* Separe o que já existe e permanece (**Baseline**), o que falta construir/corrigir (ou entra em `v2+`) e o que existe no código mas sai de escopo/será descontinuado.
   * O que fica **explicitamente fora de escopo** (funcionalidades, públicos, canais ou cenários excluídos)?
   * *(Completo; opcional no Enxuto)* O que fica previsto para fases futuras (pós-MVP)?
   * Em caso de pressão de prazo/orçamento, o que é inegociável e o que pode ser adiado?
@@ -123,6 +126,7 @@ Só encerre a entrevista e apresente o **Resumo Executivo de Alinhamento** quand
 - [ ] Escopo **Dentro** e **Fora** está explícito e sem contradições com as regras de negócio.
 - [ ] Restrições (`RES-xx`) e pontos de contato com sistemas/processos externos foram mapeados.
 - [ ] Todos os blocos previstos para o perfil (`Enxuto` ou `Completo`, + `Bloco Extra` se dispensar PRD) foram cobertos.
+- [ ] *(Se convertido)* Todas as lacunas `CONV-xx` de `/spec-brd` e divergências de negócio (Seção 7 de `Docs/CONTEXTO_CONVERSAO.md`) foram esclarecidas com o usuário.
 - [ ] Nenhuma contradição ficou aberta (e, havendo pendência crítica externa, o usuário foi alertado de que ela impedirá a aprovação final).
 
 ## 6. Geração, Portão de Aprovação e Encaminhamento
@@ -134,6 +138,7 @@ Só encerre a entrevista e apresente o **Resumo Executivo de Alinhamento** quand
    - [ ] Todos os IDs únicos e tabela de Regras de Negócio com Categoria e Exceções preenchidas.
    - [ ] Fora de escopo explícito e coerente com as regras.
    - [ ] **Zero** pendências `Bloqueante` em aberto na Seção 12.
+   - [ ] *(Se convertido)* Todas as `CONV-xx` de `/spec-brd` foram resolvidas (convertidas em `OBJ`/`PER`/`RN`/`RES`, descartadas com o usuário ou promovidas a `PEN-xx`).
    - [ ] Se dispensar PRD (apenas Enxuto): Bloco Extra concluído, Seção `8.4` preenchida e justificativa na Seção 13.
    - [ ] Usuário revisou `Docs/BRD.md` e aprovou explicitamente o conteúdo.
 4. Somente após aprovação explícita do usuário:

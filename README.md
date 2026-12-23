@@ -12,10 +12,10 @@
 
 Em vez de tentar gerar uma aplicação inteira em um único prompt genérico (onde a IA alucina regras, perde o foco e acumula dívida técnica), o **Vibe Code Sensato (SDD)** divide o ciclo de desenvolvimento em **etapas especializadas e sequenciais**, com portões de aprovação explícitos e **chats separados por papel**:
 
-1. **Contexto padronizado multi-harness:** `AGENTS.md` como fonte única de verdade, com ponteiros curtos em `GEMINI.md` e `CLAUDE.md` e skills padronizadas em `.agents/skills/`.
+1. **Contexto padronizado multi-harness e isolamento Git:** `AGENTS.md` como fonte única de verdade, com ponteiros curtos em `GEMINI.md` e `CLAUDE.md`, skills padronizadas em `.agents/skills/` e todo o código-fonte + `.git/` da aplicação isolados dentro de `./<nome-do-repositorio>/` (mantendo `Docs/` e `.agents/` fora do repositório de código).
 2. **Especificação antes do código:** entrevistas investigativas estruturadas para fechar negócio (`BRD`), produto (`PRD`) e arquitetura/stack (`TRD`) antes de gerar qualquer linha de código de aplicação.
 3. **Execução incremental + Auditoria independente:** fatiamento em etapas verticais de MVP, codificação com testes por etapa e auditoria independente de QA, testes, segurança e UX antes do lançamento.
-4. **Torre de Controle e gestão de memória:** um chat fixo consultor (`/init-projeto`) conectado ao painel vivo `Docs/STATUS.md`, somado aos comandos transversais `/encerrar` e `/retomar` para preservar contexto entre sessões.
+4. **Torre de Controle, Conversão *Brownfield* e gestão de memória:** um chat fixo consultor (`/init-projeto`) conectado ao painel vivo `Docs/STATUS.md`, uma skill dedicada para converter projetos já existentes de forma não-destrutiva (`/convert-projeto`), e os comandos transversais `/encerrar` e `/retomar` para preservar contexto entre sessões.
 
 ---
 
@@ -24,6 +24,9 @@ Em vez de tentar gerar uma aplicação inteira em um único prompt genérico (on
 ```mermaid
 flowchart TD
     Start["Novo Projeto (Cópia de Template/)"] --> Hub["Chat Fixo: /init-projeto — Consultor e Torre de Controle"]
+    StartOld["Projeto Existente (Sem SDD)"] --> Conv["Fase 1: /convert-projeto -> Docs/CONTEXTO_CONVERSAO.md + Docs/sessoes/"]
+    Conv -. "Acompanhamento contínuo" .-> Hub
+    Conv -- "Dossiê pronto" --> BRD
     Hub -. "Consulta Docs/STATUS.md e gera comando pronto" .-> BRD
     Hub -. "Acompanha progresso e valida prontidão" .-> Plan
     Hub -. "Orienta pós-auditoria e ciclo v2+" .-> Audit
@@ -57,7 +60,7 @@ O repositório mantém separação estrita entre o pacote reutilizável e a docu
 │   ├── GEMINI.md                      # Ponteiro fino para Antigravity / Gemini CLI
 │   ├── CLAUDE.md                      # Ponteiro fino para Claude Code
 │   ├── README.md                      # Esqueleto de README preenchido no /init-projeto
-│   ├── .agents/skills/                # 9 skills SDD (YAML em linha única + resources sob demanda)
+│   ├── .agents/skills/                # 10 skills SDD (YAML em linha única + resources sob demanda)
 │   └── Docs/
 │       ├── STATUS.md                  # Barramento vivo central entre chats
 │       ├── auditorias/.gitkeep        # Relatórios da Fase 3.3 (/auditoria-qa)
@@ -84,11 +87,11 @@ O repositório mantém separação estrita entre o pacote reutilizável e a docu
 
 ---
 
-## Como Usar em um Novo Projeto
+## Como Usar em um Projeto (Novo ou Existente)
 
-### 1. Copie o conteúdo de `Template/` para uma pasta vazia
+### 1. Copie o conteúdo de `Template/` para a pasta do projeto
 
-> **Importante:** certifique-se de copiar também a pasta oculta `.agents/` que fica dentro de `Template/`.
+> **Importante:** certifique-se de copiar também a pasta oculta `.agents/` que fica dentro de `Template/`. Se estiver convertendo um **projeto já existente**, **não sobrescreva** o seu `README.md` atual (copie `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.agents/` e `Docs/`).
 
 **Windows (PowerShell):**
 ```powershell
@@ -102,12 +105,11 @@ mkdir -p /caminho/meu-novo-projeto
 cp -R ./Template/. /caminho/meu-novo-projeto/
 ```
 
-### 2. Inicie o Chat Fixo de Torre de Controle
+### 2. Inicie pela Fase 1 (`/init-projeto` ou `/convert-projeto`)
 
-1. Abra a pasta do novo projeto na sua ferramenta de IA (Antigravity, Gemini CLI, Claude Code, Codex ou Cursor).
-2. No primeiro chat, execute `/init-projeto`.
-3. A skill validará a estrutura e as 9 skills, definirá o perfil (**Enxuto** ou **Completo**) e personalizará `README.md` e `Docs/STATUS.md`.
-4. **Mantenha esse chat fixo separado** durante todo o projeto: volte a ele sempre que quiser consultar progresso, pendências ou receber o comando pronto para a próxima etapa.
+* **Projeto novo:** no primeiro chat, execute `/init-projeto`. A skill validará a estrutura e as 10 skills, definirá o perfil (**Enxuto** ou **Completo**) e o nome previsto da subpasta isolada de código (`./<nome-do-repositorio>/`, onde o `git init` será criado na `ETP-00`), e personalizará `README.md` e `Docs/STATUS.md`.
+* **Projeto já existente (sem estrutura SDD):** no primeiro chat, execute `/convert-projeto`. A skill fará a varredura não-destrutiva do código, da documentação antiga e da localização real do `.git/`, gravará o dossiê `Docs/CONTEXTO_CONVERSAO.md` + registro em `Docs/sessoes/` + `Docs/STATUS.md` para que as demais skills criem/convertam `BRD`, `PRD`, `TRD`, `PLANO_IMPLANTACAO` e `Auditoria` em modo engenharia reversa assistida.
+* **Mantenha um chat fixo separado com `/init-projeto`** durante todo o projeto: volte a ele sempre que quiser consultar progresso, pendências ou receber o comando pronto para a próxima etapa.
 
 ### 3. Execute cada etapa especialista em um chat novo e limpo
 
@@ -117,17 +119,18 @@ cp -R ./Template/. /caminho/meu-novo-projeto/
 
 ---
 
-## Catálogo das 9 Skills do `Template/`
+## Catálogo das 10 Skills do `Template/`
 
 | Fase | Comando / Skill | Persona | Modelo de Chat | Artefato Principal |
 | :--- | :--- | :--- | :--- | :--- |
 | **1 + Contínuo** | [`/init-projeto`](./Template/.agents/skills/init-projeto/SKILL.md) | Consultor SDD / Torre de Controle | **Chat Fixo (separado)** | `README.md`, `Docs/STATUS.md` e roteamento |
+| **1 (Existente)** | [`/convert-projeto`](./Template/.agents/skills/convert-projeto/SKILL.md) | Analista de Descoberta (*Brownfield*) | Chat inicial de conversão | `Docs/CONTEXTO_CONVERSAO.md` + `Docs/sessoes/` + `Docs/STATUS.md` |
 | **2.1** | [`/spec-brd`](./Template/.agents/skills/spec-brd/SKILL.md) | Analista de Negócios / Requisitos | Chat novo | `Docs/BRD.md` |
 | **2.2** | [`/spec-prd`](./Template/.agents/skills/spec-prd/SKILL.md) | Product Owner (PO) | Chat novo | `Docs/PRD.md` |
 | **2.3** | [`/spec-trd`](./Template/.agents/skills/spec-trd/SKILL.md) | Arquiteto / Analista de Sistemas | Chat novo | `Docs/TRD.md` |
 | **3.1** | [`/plano-implantacao`](./Template/.agents/skills/plano-implantacao/SKILL.md) | Tech Lead Consultivo | Chat novo | `Docs/PLANO_IMPLANTACAO.md` |
-| **3.2** | [`/executar-etapa`](./Template/.agents/skills/executar-etapa/SKILL.md) | Desenvolvedor Sênior SDD | Chat novo (1 por `ETP-xx`) | Código, testes e `Docs/PLANO_IMPLANTACAO.md` |
-| **3.3** | [`/auditoria-qa`](./Template/.agents/skills/auditoria-qa/SKILL.md) | Auditor Independente (QA, Segurança e UX) | Chat novo | `Docs/auditorias/*.md` + novos testes |
+| **3.2** | [`/executar-etapa`](./Template/.agents/skills/executar-etapa/SKILL.md) | Desenvolvedor Sênior SDD | Chat novo (1 por `ETP-xx`) | Código e testes em `./<nome-do-repositorio>/` + `Docs/PLANO_IMPLANTACAO.md` |
+| **3.3** | [`/auditoria-qa`](./Template/.agents/skills/auditoria-qa/SKILL.md) | Auditor Independente (QA, Segurança e UX) | Chat novo (4 modos, incl. `Auditoria de Baseline`) | `Docs/auditorias/*.md` + novos testes em `./<nome-do-repositorio>/` |
 | **Transversal** | [`/encerrar`](./Template/.agents/skills/encerrar/SKILL.md) | Gestor de Memória | Fim do chat atual | `Docs/sessoes/*.md` + `Docs/STATUS.md` |
 | **Transversal** | [`/retomar`](./Template/.agents/skills/retomar/SKILL.md) | Gestor de Contexto | Chat novo (mesma etapa) | Briefing seletivo de retomada |
 
@@ -155,7 +158,7 @@ Para entender as decisões de engenharia, regras de entrevista, portões de bloq
 | [especificacao_plano_implantacao.md](./Documentos/especificacao_plano_implantacao.md) | Fatiamento de MVP, testes preliminares (`Modo A`/`Modo B`), `LAP`/`MEL` e `CHANGELOG` (Fase 3.1) |
 | [especificacao_executar_etapa.md](./Documentos/especificacao_executar_etapa.md) | Execução iterativa, Micro-Plano, TDD, triagem e Git transparente (Fase 3.2) |
 | [especificacao_auditoria_qa.md](./Documentos/especificacao_auditoria_qa.md) | Auditoria independente de QA, testes `Red`, segurança (`VUL-xx`) e UX (Fase 3.3) |
-| [especificacao_template_e_skills.md](./Documentos/especificacao_template_e_skills.md) | Arquitetura do `Template/`, Torre de Controle (`init-projeto`) e catálogo completo |
+| [especificacao_template_e_skills.md](./Documentos/especificacao_template_e_skills.md) | Arquitetura do `Template/`, Torre de Controle (`init-projeto`), conversão (`convert-projeto`) e catálogo das 10 skills |
 | [STATUS.md](./Documentos/STATUS.md) | Histórico de decisões consolidadas e status da construção do template |
 
 ---

@@ -3,14 +3,15 @@
 * **Versão:** 1.0
 * **Data:** YYYY-MM-DD
 * **Perfil do Projeto:** Enxuto | Completo
+* **Origem:** Novo Projeto | Projeto Convertido (Docs/CONTEXTO_CONVERSAO.md)
 * **Referência:** [BRD.md](./BRD.md) (v1.0)
-* **Outros Documentos Analisados:** [listar arquivos adicionais lidos, ou "Nenhum"]
+* **Outros Documentos Analisados:** [listar arquivos adicionais confiáveis lidos, ou "Nenhum"]
 * **Status:** Em Revisão | Aprovado
 
 ---
 
 ## 1. Visão do Produto e Recorte do MVP
-<!-- [Obrigatória] Descreva claramente o que o aplicativo/produto será, como entrega os objetivos do BRD (OBJ-xx) e qual é o recorte exato do MVP (versão 1). -->
+<!-- [Obrigatória] Descreva claramente o que o aplicativo/produto será, como entrega os objetivos do BRD (OBJ-xx) e qual é o recorte exato do MVP (versão 1). Em projetos convertidos, explicitar o estágio (Em andamento vs. Em produção / Baseline) e refletir a separação Baseline vs. Novo / Ajuste herdada da Seção 8.1 do BRD. -->
 
 ## 2. Perfis e Matriz de Permissões
 <!-- [Obrigatória — tabela simplificada no Enxuto, completa no Completo] -->
@@ -31,7 +32,7 @@
 * **Resultado Esperado:** ...
 
 ## 4. Mapa de Telas / Interfaces e Experiência (UX)
-<!-- [Obrigatória — estruturada em ambos os perfis (Enxuto e Completo)] Para produtos CLI, Bot ou API, substituir "Tela" pelo comando, ponto de interação ou fluxo conversacional mantendo os IDs TEL-xx. -->
+<!-- [Obrigatória — estruturada em ambos os perfis (Enxuto e Completo)] Para produtos CLI, Bot ou API, substituir "Tela" pelo comando, ponto de interação ou fluxo conversacional mantendo os IDs TEL-xx. Em projetos convertidos, sinalizar junto ao nome ou objetivo o estado atual: [Baseline], [Parcial / Ajuste] ou [A Construir]. -->
 * **Canal / Formato Principal:** Web Desktop | Web Responsivo | Mobile | CLI | Bot | API
 * **Diretrizes de Experiência e Linguagem:** referências visuais, tom de voz, simplicidade e pontos críticos de usabilidade.
 
@@ -52,13 +53,14 @@ flowchart LR
 ## 5. Requisitos Funcionais e Critérios de Aceite
 <!-- [Obrigatória] -->
 ### 5.1. Lista Consolidada de Requisitos Funcionais
+<!-- Em projetos convertidos, qualificar a Prioridade com o estado atual — ex.: Baseline (Em Produção), MVP (Ajuste), MVP (Novo) ou Pós-MVP (v2+) — para orientar /plano-implantacao e /auditoria-qa. -->
 | ID | Funcionalidade | Descrição Objetiva | Prioridade | Telas / Fluxos | Origem (BRD) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | RF-01 | ... | ... | MVP (Essencial) | TEL-01, FLX-01 | OBJ-01, RN-01 |
 | RF-02 | ... | ... | Pós-MVP | TEL-02 | OBJ-02 |
 
-### 5.2. Detalhamento e Critérios de Aceite (MVP)
-<!-- [Obrigatória] Todo RF-xx marcado como "MVP (Essencial)" deve conter ao menos 1 cenário de sucesso e 1 de erro/exceção no formato Dado / Quando / Então, servindo de base para os testes do TRD na Fase 3. -->
+### 5.2. Detalhamento e Critérios de Aceite (MVP / Baseline)
+<!-- [Obrigatória] Todo RF-xx marcado como "MVP (Essencial)" — e todo "Baseline (Em Produção)" / "MVP (Ajuste)" em projetos convertidos — deve conter ao menos 1 cenário de sucesso e 1 de erro/exceção no formato Dado / Quando / Então, servindo de base para os testes do TRD na Fase 3 e eventual Auditoria de Baseline. -->
 #### RF-01 — [Nome da Funcionalidade]
 * **Descrição:** ...
 * **Telas / Fluxos:** TEL-01, FLX-01
@@ -75,8 +77,8 @@ flowchart LR
 
 ## 7. Fora do Escopo do MVP e Roadmap Futuro
 <!-- [Obrigatória — lista simples no Enxuto, detalhada no Completo] -->
-* **Fase 2 (Pós-MVP):** ...
-* **Fora de Escopo (Não Previsto):** ...
+* **Fase 2 (Pós-MVP / `v2+`):** ...
+* **Fora de Escopo (Não Previsto / Descontinuado):** ...
 
 ## 8. Critérios de Pronto do MVP (Definition of Done de Produto)
 <!-- [Completo — omitir no Enxuto se não aplicável] -->
@@ -98,4 +100,5 @@ flowchart LR
 <!-- [Obrigatória] -->
 * **Aprovado por:** [Usuário] em YYYY-MM-DD
 * **Sincronização com BRD:** Sem alterações necessárias | `Docs/BRD.md` atualizado em YYYY-MM-DD
-* **Próxima etapa:** Especificação Técnica (`spec-trd`)
+* **Fechamento de Conversão (se aplicável):** Todas as lacunas `CONV-xx` de `/spec-prd` resolvidas | Não aplicável (Novo Projeto)
+* **Próxima etapa:** Especificação Técnica (`/spec-trd`)

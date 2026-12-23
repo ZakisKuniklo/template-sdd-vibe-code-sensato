@@ -3,6 +3,7 @@
 * **Versão:** 1.0
 * **Data:** YYYY-MM-DD
 * **Perfil do Projeto:** Enxuto | Completo
+* **Origem:** Novo Projeto | Projeto Convertido (Docs/CONTEXTO_CONVERSAO.md)
 * **Status:** Em Revisão | Aprovado
 
 ---
@@ -48,6 +49,7 @@
 ## 8. Escopo de Negócio
 <!-- [Obrigatória] -->
 ### 8.1. Dentro do Escopo (Núcleo / MVP)
+<!-- Em projetos convertidos, separar claramente o que já existe e permanece (Baseline) do que é Novo / Ajuste. -->
 * ...
 
 ### 8.2. Fora do Escopo (Explícito)
@@ -93,4 +95,5 @@
 ## 13. Aprovação e Encaminhamento
 <!-- [Obrigatória] -->
 * **Aprovado por:** [Usuário] em YYYY-MM-DD
+* **Fechamento de Conversão (se aplicável):** Todas as lacunas `CONV-xx` de `/spec-brd` resolvidas | Não aplicável (Novo Projeto)
 * **Próxima etapa definida:** PRD Completo | PRD Enxuto | Avançar direto para TRD (justificativa obrigatória)

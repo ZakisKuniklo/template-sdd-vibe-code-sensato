@@ -1,6 +1,6 @@
 # Especificação do Template, Inicialização e Skills (Vibe Code Sensato — SDD)
 
-Este documento define a arquitetura completa da pasta `Template/` (que será copiada para inicializar projetos futuros), as regras dos arquivos de contexto multi-harness, o modelo de **chats separados por etapa com Chat Fixo Consultor (`/init-projeto`)** e o catálogo de todas as 9 *skills* da metodologia descrita em [fluxo_de_desenvolvimento_vibe_code_sensato_sdd.md](./fluxo_de_desenvolvimento_vibe_code_sensato_sdd.md).
+Este documento define a arquitetura completa da pasta `Template/` (que será copiada para inicializar projetos novos ou converter projetos existentes), as regras dos arquivos de contexto multi-harness, o modelo de **chats separados por etapa com Chat Fixo Consultor (`/init-projeto`)** e o catálogo de todas as 10 *skills* da metodologia descrita em [fluxo_de_desenvolvimento_vibe_code_sensato_sdd.md](./fluxo_de_desenvolvimento_vibe_code_sensato_sdd.md).
 
 > **Regra de ouro:** Tudo o que estiver em `Template/` deve ser **100% genérico e reutilizável**. Nenhum documento sobre a criação deste template ou específico deste repositório deve ser salvo dentro de `Template/`.
 
@@ -22,6 +22,10 @@ Template/
 │       │   ├── SKILL.md                               # Fase 1 + Contínuo: Setup e Torre de Controle (Chat Fixo Consultor)
 │       │   └── resources/
 │       │       └── modelos_consultoria_e_handoff.md   # Modelos de setup, painel de acompanhamento, checklists e v2+
+│       ├── convert-projeto/
+│       │   ├── SKILL.md                               # Fase 1 (Existente): Conversão não-destrutiva de projetos sem SDD
+│       │   └── resources/
+│       │       └── template_contexto_conversao.md     # Modelo do dossiê Docs/CONTEXTO_CONVERSAO.md por camada
 │       ├── spec-brd/
 │       │   ├── SKILL.md                               # Fase 2.1: Analista de Negócios — entrevista e geração do BRD
 │       │   └── resources/
@@ -68,33 +72,35 @@ Para manter compatibilidade entre diferentes ferramentas (Antigravity, Claude Co
 ### 2.1. `AGENTS.md` (Fonte Única de Verdade)
 Conciso e permanente em qualquer turno, estabelece:
 1. **Princípio SDD:** nunca gerar código-fonte antes que os documentos da Fase 2 (`Docs/BRD.md`, `Docs/PRD.md` [ou dispensa formal nas Seções `8.4` e `13` do BRD], e `Docs/TRD.md`) estejam com status `Aprovado`.
-2. **Ordem obrigatória das fases:** Setup (`init-projeto`) → Análise (`spec-brd` → `spec-prd` → `spec-trd`) → Implantação (`plano-implantacao` → `executar-etapa` → `auditoria-qa`) → Evolução (`v2+`).
+2. **Ordem obrigatória das fases:** Setup (`init-projeto`) ou Conversão de Projeto Existente (`convert-projeto`) → Análise (`spec-brd` → `spec-prd` → `spec-trd`) → Implantação (`plano-implantacao` → `executar-etapa` → `auditoria-qa`) → Evolução (`v2+`).
 3. **Arquitetura de Chats Separados + Chat Fixo Consultor:**
    * O chat onde `/init-projeto` é executado deve ser mantido **separado e fixo** como **Torre de Controle / Consultor** para acompanhar o progresso e consultar qual a próxima etapa.
    * Cada etapa especialista (e cada `ETP-xx` da Fase 3.2) roda em **um chat novo e limpo**.
    * **Regra de abertura otimizada:** ao mudar para uma **nova etapa concluída**, basta abrir um chat novo e chamar diretamente `/<proxima-skill>` (que já lê `Docs/STATUS.md` e os documentos aprovados necessários); ao **continuar a mesma etapa** em outro chat (conversa longa ou pausa), executar `/encerrar` antes e abrir o chat novo com `/retomar`.
 4. **Convenção única de IDs sem colisões:**
+   * `CONTEXTO_CONVERSAO` *(se projeto existente)*: `CONV-xx` (lacunas `[A validar]` descobertas na engenharia reversa);
    * `BRD`: `OBJ-xx`, `PER-xx`, `RN-xx`, `RES-xx`, `PEN-xx`;
    * `PRD`: `FLX-xx`, `TEL-xx`, `RF-xx`, `CA-xx.x`, `RNF-xx`, `PEN-xx`;
    * `TRD`: `RT-xx`, `ADR-xx`, `DIR-xx`, `COMP-xx`, `ENT-xx`, `INT-xx`, `SEC-xx` (controles base), `PEN-xx`;
    * `PLANO`: `ETP-xx`, `TP-xx.x`, `RSK-xx`, `LAP-xx`, `MEL-xx`, `ERR-xx`, `PEN-xx`;
    * `AUDITORIA QA`: `DOC-xx`, `TST-xx`, `BUG-xx`, **`VUL-xx`** (achados/vulnerabilidades de segurança — distinto de `SEC-xx` do TRD), `UX-xx`;
-   * **`Docs/STATUS.md`:** pendências sempre qualificadas pela origem (`BRD/PEN-01`, `PRD/PEN-01`, `TRD/PEN-01`, `PLANO/PEN-01`).
-5. **Disciplina de entrevista, segurança e Git transparente:** blocos de até 4 perguntas, sem teto fixo de rodadas, bloqueio por `PEN-xx` `Bloqueante`, zero segredos em código/docs, Git sempre sob consulta prévia transparente e idioma PT-BR.
-6. **Ciclo de evolução `v2+`:** protocolo para priorizar `MEL-xx` pós-auditoria após a aprovação do MVP.
-7. **Catálogo completo das 9 skills:** tabela mapeando Fase, Skill/Comando, Papel (Persona), Modelo de Chat e Artefato Principal.
+   * **`Docs/STATUS.md`:** pendências sempre qualificadas pela origem (`BRD/PEN-01`, `PRD/PEN-01`, `TRD/PEN-01`, `PLANO/PEN-01`, `CONV-01`, `QA/BUG-01`, `QA/VUL-01`, `QA/UX-01`, `QA/DOC-01`).
+5. **Isolamento do Código-Fonte e Git (`./<nome-do-repositorio>/`):** todo código-fonte, testes, manifestos, `.gitignore` e `README.md` técnico da aplicação ficam em uma pasta própria dedicada (`./<nome-do-repositorio>/`) dentro do workspace SDD, com `git init` inicializado **exclusivamente dentro dessa pasta** na `ETP-00` (fora de `Docs/`, `.agents/`, `AGENTS.md`, `GEMINI.md` e `CLAUDE.md`). Em projetos legados convertidos com `.git/` já na raiz, não mover arquivos na Fase 1 — debater reorganização vs. ignorar artefatos SDD no `/spec-trd`.
+6. **Disciplina de entrevista, segurança e Git transparente:** blocos de até 4 perguntas, sem teto fixo de rodadas, bloqueio por `PEN-xx` `Bloqueante`, zero segredos em código/docs, Git sempre sob consulta prévia transparente (`git -C ./<nome-do-repositorio>`, sem `Docs/`/`.agents/` no commit) e idioma PT-BR.
+7. **Ciclo de evolução `v2+`:** protocolo para priorizar `MEL-xx` pós-auditoria após a aprovação do MVP.
+8. **Catálogo completo das 10 skills:** tabela mapeando Fase, Skill/Comando, Papel (Persona), Modelo de Chat e Artefato Principal.
 
 ### 2.2. `GEMINI.md` e `CLAUDE.md` (Ponteiros Finos)
 * Ponteiros curtos (~10 linhas) instruindo o agente a seguir integralmente `AGENTS.md`, ler `Docs/STATUS.md` e carregar as skills sob demanda em `.agents/skills/<nome>/SKILL.md`.
 
 ### 2.3. `Docs/STATUS.md` (Barramento Vivo Central)
 Arquivo estruturado em 7 seções padronizadas para leitura instantânea pelo Chat Fixo `/init-projeto` e pelo `/retomar`:
-1. Metadados do projeto (Nome, Ideia em 1–2 frases, Perfil `Enxuto`/`Completo`, Data, Git, Fase Atual);
+1. Metadados do projeto (Nome, Origem `Novo`/`Existente`, Ideia em 1–2 frases, Perfil `Enxuto`/`Completo`, Data, `Repositório / Pasta do Código` `./<nome-do-repositorio>/`, Versionamento Git isolado, Fase Atual);
 2. Mapa de Progresso das Fases (checklist `Fase 1` → `Fase 3.3` + `v2+`);
-3. Tabela de Status dos Artefatos SDD (`README.md`, `BRD.md`, `PRD.md` [ou `Dispensado`], `TRD.md`, `PLANO_IMPLANTACAO.md`, `Docs/auditorias/`);
+3. Tabela de Status dos Artefatos SDD (`README.md`, `Docs/CONTEXTO_CONVERSAO.md`, `BRD.md`, `PRD.md` [ou `Dispensado`], `TRD.md`, `PLANO_IMPLANTACAO.md`, `Docs/auditorias/`);
 4. Estado de Execução e Qualidade da Fase 3 (Modo de Testes, `ETP-xx` ativa, última auditoria, Veredito Formal QA, testes `Red` abertos, contagem de `MEL-xx`);
 5. Decisões-Chave Consolidadas;
-6. Pendências e Bloqueios Abertos (com qualificação por origem: `BRD/PEN-01`, `BUG-xx`, `VUL-xx`);
+6. Pendências e Bloqueios Abertos (com qualificação por origem: `BRD/PEN-01`, `CONV-01`, `QA/BUG-01`, `QA/VUL-01`, `QA/UX-01`, `QA/DOC-01`);
 7. Última Sessão Salva (`Docs/sessoes/`) + **Próxima Ação e Próximo Comando Pronto**.
 
 ---
@@ -134,6 +140,9 @@ flowchart TD
     Hub -. "Orienta retorno pós-auditoria ou ciclo v2+" .-> Audit
 
     Start["Novo Projeto (Cópia de Template/)"] --> Hub
+    StartOld["Projeto Existente (Sem SDD)"] --> Conv["Chat Conversão (1): /convert-projeto -> Docs/CONTEXTO_CONVERSAO.md + Docs/sessoes/"]
+    Conv -. "Acompanhamento contínuo" .-> Hub
+    Conv -- "Dossiê pronto -> Abrir chat novo" --> BRD
     Hub -- "Fase 1 concluída -> Abrir chat novo" --> BRD["Chat Novo (2.1): /spec-brd -> Docs/BRD.md"]
     BRD --> Decision{"Perfil / Complexidade"}
     Decision -- "Padrão (Completo ou Enxuto)" --> PRD["Chat Novo (2.2): /spec-prd -> Docs/PRD.md"]
@@ -159,15 +168,28 @@ flowchart TD
 * **Acionamento:** `/init-projeto` na inicialização ou a qualquer momento no chat fixo para consultar andamento, tirar dúvidas de metodologia e descobrir a próxima etapa.
 * **Recursos sob demanda:** `resources/modelos_consultoria_e_handoff.md`.
 * **Modo 1 — Setup e Inicialização (1ª execução):**
-  1. Auditar integridade do template (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `README.md`, `Docs/STATUS.md`, `Docs/sessoes/`, `Docs/auditorias/` e todas as 9 skills em `.agents/skills/`) e checar estado de Git sem modificar nada.
-  2. Conduzir entrevista curta de setup (1 bloco de 4 perguntas: nome, ideia em 1–2 frases, perfil `Enxuto`/`Completo`, Git inicial).
-  3. Personalizar `README.md` e `Docs/STATUS.md` (e inicializar Git/`.gitignore` apenas se autorizado após mostrar os comandos exatos).
+  1. Auditar integridade do template (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `README.md`, `Docs/STATUS.md`, `Docs/sessoes/`, `Docs/auditorias/` e todas as 10 skills em `.agents/skills/`), **detectar automaticamente se o workspace já contém projeto pré-existente** (inclusive `.git/` na raiz ou subpasta de código, sugerindo `/convert-projeto` antes de alterar qualquer arquivo) sem criar pasta de código nem inicializar Git na raiz.
+  2. Conduzir entrevista curta de setup (1 bloco de 4 perguntas: nome, ideia em 1–2 frases, perfil `Enxuto`/`Completo`, e nome previsto da pasta isolada `./<nome-do-repositorio>/` — esclarecendo que o `git init` ocorrerá isolado dentro dessa subpasta na `ETP-00`, fora de `Docs/` e `.agents/`).
+  3. Personalizar `README.md` (guia de governança SDD) e `Docs/STATUS.md` (sem rodar `git init` na raiz).
   4. **Sugerir explicitamente ao usuário deixar este chat separado/fixo** como Torre de Controle e entregar o Checklist de Prontidão + Comando Pronto (`/spec-brd`) para abrir o primeiro chat especialista.
 * **Modo 2 — Consultor Contínuo e Roteamento (retornos ao chat fixo):**
-  1. **Sempre reler o estado em disco:** `Docs/STATUS.md`, cabeçalhos reais de `BRD.md`, `PRD.md`, `TRD.md`, `PLANO_IMPLANTACAO.md` (detectando dessincronizações), última sessão em `Docs/sessoes/` e último relatório em `Docs/auditorias/`.
-  2. Apresentar o **Painel de Acompanhamento** (progresso das fases, bloqueios `BRD/PEN-xx`, testes `Red`, fila `MEL-xx`), responder dúvidas sobre o SDD e aplicar a árvore de decisão para indicar a próxima etapa exata (incluindo retorno pós-auditoria ou abertura do ciclo `v2+`).
+  1. **Sempre reler o estado em disco:** `Docs/STATUS.md`, `Docs/CONTEXTO_CONVERSAO.md` (se convertido), cabeçalhos reais de `BRD.md`, `PRD.md`, `TRD.md`, `PLANO_IMPLANTACAO.md` (detectando dessincronizações), última sessão em `Docs/sessoes/` e último relatório em `Docs/auditorias/`.
+  2. Apresentar o **Painel de Acompanhamento** (progresso das fases, pasta/Git `./<nome-do-repositorio>/`, bloqueios qualificados `BRD/PEN-xx`, `CONV-xx`, `QA/BUG-xx`, `QA/VUL-xx`, `QA/UX-xx`, `QA/DOC-xx`, testes `Red`, fila `MEL-xx`), responder dúvidas sobre o SDD e aplicar a árvore de decisão para indicar a próxima etapa exata (incluindo retorno pós-auditoria, obrigatoriedade de `/plano-implantacao` após `Auditoria de Baseline` reprovada sem plano, ou abertura do ciclo `v2+`).
   3. Entregar o **Checklist de Prontidão + Comando Pronto** para o usuário abrir um **chat novo e limpo** com a skill especialista correspondente.
-* **Restrições:** nunca invadir o trabalho das skills especialistas (sem entrevista profunda de BRD/PRD/TRD, sem codificação e sem auditoria de código dentro do chat fixo).
+* **Restrições:** nunca invadir o trabalho das skills especialistas e nunca rodar `git init` na raiz do workspace SDD.
+
+### 5.1B. `convert-projeto` — Conversão Não-Destrutiva de Projetos Existentes (Fase 1 — *Brownfield*)
+* **Papel (Persona):** Analista de Sistemas e Engenheiro de Descoberta SDD.
+* **Acionamento:** `/convert-projeto` quando a estrutura do `Template/` é adicionada a um projeto já existente (com código e/ou documentação antiga) que ainda não segue o SDD.
+* **Recursos sob demanda:** `resources/template_contexto_conversao.md`.
+* **Procedimento (5 Fases — 100% Não-Destrutivo):**
+  1. Auditar a presença da estrutura SDD (10 skills), mapear a árvore do repositório ignorando pastas pesadas/geradas (`node_modules/`, `.git/`, `dist/`, `.venv/`, binários) e diagnosticar silenciosamente a **localização exata do `.git/`** (`Raiz do workspace | Subpasta ./<nome-do-repositorio>/ | Ausente`).
+  2. Ler toda a documentação existente e arquivos-chave do código (manifestos, modelos/schemas, regras centrais, rotas/telas, testes e comandos reais), separando fatos verificados de inferências `[A validar]` — sem nunca ler ou copiar segredos reais (`.env`).
+  3. Apresentar Diagnóstico Inicial e conduzir entrevista curta (1 bloco de até 4 perguntas: estágio *em andamento* vs. *em produção*, perfil `Enxuto`/`Completo`, pastas/docs obsoletos a ignorar — alimentando a **salvaguarda de `Confiabilidade`** da Seção 2 — e se preserva `README.md` intacto ou acrescenta seção SDD).
+  4. Gravar **`Docs/CONTEXTO_CONVERSAO.md`** (estruturado por camada para BRD, PRD, TRD, Plano e Auditoria, incluindo localização real do `.git/`, salvaguarda de `Confiabilidade` e `CONV-xx` cobrindo todas as 5 etapas-alvo), registrar o resumo no histórico em **`Docs/sessoes/YYYY-MM-DD_HHMM_sessao.md`** e inicializar **`Docs/STATUS.md`** com origem `Projeto Existente` e estado do repositório.
+  5. Entregar o Roteiro de Conversão adaptado ao estágio (orientando abrir chat novo com `/spec-brd` e manter um chat fixo `/init-projeto` como Torre de Controle).
+* **Integração com as demais skills:** `spec-brd`, `spec-prd`, `spec-trd` (incluindo decisão de isolamento `./<nome-do-repositorio>/` vs. `.gitignore`), `plano-implantacao` (suporte a módulos `Baseline`) e `auditoria-qa` (suporte a `Auditoria de Baseline` em projetos em produção) leem automaticamente `Docs/CONTEXTO_CONVERSAO.md` em modo engenharia reversa assistida, mantendo a validação obrigatória com o usuário.
+* **Restrições:** nunca alterar código de produção, nunca mover arquivos nem reconfigurar `.git/` na Fase 1, nunca apagar/sobrescrever `README.md` ou docs antigos e nunca gerar `BRD`/`PRD`/`TRD`/`PLANO` diretamente.
 
 ### 5.2. `spec-brd` — Levantamento de Negócio (Fase 2.1)
 * **Papel:** Analista de Negócios / Analista de Requisitos.
@@ -208,8 +230,8 @@ Todas as 3 skills da Fase 3 possuem especificação aprovada e já estão materi
 
 ## 7. Checklist de Materialização e Validação Final (*Dry Run*) do `Template/`
 
-- [x] Estrutura `Template/.agents/skills/` (9 skills completas com `description:` em linha única no YAML) e `Template/Docs/{sessoes,auditorias}/.gitkeep` criadas.
+- [x] Estrutura `Template/.agents/skills/` (10 skills completas com `description:` em linha única no YAML) e `Template/Docs/{sessoes,auditorias}/.gitkeep` criadas.
 - [x] Arquivos raiz multi-harness (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `README.md`) e barramento vivo `Docs/STATUS.md` criados.
-- [x] Todos os templates de etapa e modelos de interação criados sob demanda em `resources/`.
-- [x] Integrações entre etapas sincronizadas (Chat Fixo `/init-projeto`, chat novo por etapa, `SEC-xx` vs. `VUL-xx`, `PEN-xx` qualificados, Modelo 1B Pós-Auditoria e ciclo `v2+`).
-- [x] Validação automatizada (*dry run*) confirmando 9/9 skills válidas, zero vazamentos de `Documentos/`/`especificacao_` dentro de `Template/`, zero referências obsoletas (`revisao-seguranca-ux` ou colisão `SEC-xx` em achados de auditoria) e integridade de links internos.
+- [x] Todos os templates de etapa, dossiê de conversão (`convert-projeto`) e modelos de interação criados sob demanda em `resources/`.
+- [x] Integrações entre etapas sincronizadas (Chat Fixo `/init-projeto`, conversão não-destrutiva `/convert-projeto`, isolamento de código e Git em `./<nome-do-repositorio>/`, chat novo por etapa, `SEC-xx` vs. `VUL-xx`, `PEN-xx`/`QA/*`/`CONV-xx` qualificados, Modelo 1B Pós-Auditoria, 4 modos da Auditoria QA e ciclo `v2+`).
+- [x] Validação automatizada (*dry run*) confirmando 10/10 skills válidas, zero contradições de `git init` na raiz, zero vazamentos de `Documentos/`/`especificacao_` dentro de `Template/`, zero referências obsoletas (`revisao-seguranca-ux` ou colisão `SEC-xx` em achados de auditoria) e integridade de links internos.

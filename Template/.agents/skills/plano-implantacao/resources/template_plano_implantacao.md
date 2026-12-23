@@ -2,9 +2,11 @@
 
 * **Versão:** 1.0
 * **Data:** YYYY-MM-DD
+* **Origem:** Projeto Novo | Projeto Convertido (*Brownfield*)
 * **Perfil do Projeto:** Enxuto | Completo
+* **Pasta do Repositório / Código-Fonte:** `./<nome-do-repositorio>/` *(conforme `Docs/TRD.md`)*
 * **Referências:** [BRD.md](./BRD.md) (v1.0) | [PRD.md](./PRD.md) (v1.0 ou Dispensado conforme Seções 8.4 e 13 do BRD) | [TRD.md](./TRD.md) (v1.0)
-* **Outros Documentos Analisados:** [listar arquivos adicionais lidos, ou "Nenhum"]
+* **Outros Documentos Analisados:** [listar arquivos adicionais lidos, ex.: `Docs/CONTEXTO_CONVERSAO.md`, relatório em `Docs/auditorias/`, ou "Nenhum"]
 * **Abordagem de Testes Preliminares:** Modo A — Documental Acionável | Modo B — Híbrido / TDD Prévio (Stubs no início de cada etapa após ETP-00 | Stubs gerados após aprovação)
 * **Status:** Em Revisão | Aprovado | Em Execução | MVP Concluído
 
@@ -12,24 +14,25 @@
 
 ## 1. Visão Geral da Estratégia de Implantação
 <!-- [Obrigatória] -->
-* **Estratégia de Fatiamento:** Fundação executável (`ETP-00`) seguida por fatias verticais de **mínimo funcional** cobrindo 100% do `MVP (Essencial)`.
+* **Estratégia de Fatiamento:** Fundação executável (`ETP-00`) *(ou `Baseline (Já Implementado)` + caracterização em projetos convertidos)* seguida por fatias verticais de **mínimo funcional** cobrindo 100% do `MVP (Essencial)` *(ou onda `v2+` / remediação pós-auditoria)*.
+* **Isolamento do Código-Fonte e Git:** todo código, testes, manifestos, `.gitignore`, `.env.example` e `README.md` técnico residem em `./<nome-do-repositorio>/`, com `git init` isolado da documentação SDD (`Docs/`, `.agents/`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`) *(ou conforme estratégia não-destrutiva do `TRD.md` em projetos convertidos legados)*.
 * **Natureza Iterativa Focada no MVP:** cada etapa opera em ciclos iterativos de **produzir → testar → validar → ajustar** focados em entregar o **MVP funcional**. Bugs e falhas nos critérios do MVP entram em `Em Ajuste` na própria etapa até aprovação.
 * **Política de Lapidações e Melhorias Futuras:** ajustes pequenos não-bloqueantes são anotados em `LAP-xx` (Seção 8) sem frear o MVP; **ajustes grandes e melhorias para versões futuras (`MEL-xx`) não são implementados durante o MVP e passarão pelo QA primeiramente** antes de entrar em planejamento de novas versões.
-* **Dimensionamento e Gestão de Contexto:** cada etapa foi dimensionada para caber em uma sessão focada de `/executar-etapa`, recomendando `/encerrar` e a abertura de um chat novo e limpo com `/executar-etapa` após a aprovação de cada etapa (usando `/retomar` apenas ao continuar a mesma etapa em outro chat).
-* **Estratégia de Testes Preliminares Escolhida:** [Resumo objetivo da opção Modo A ou Modo B escolhida pelo usuário e regra operacional aplicável ao estado atual do repositório.]
+* **Dimensionamento e Gestão de Contexto:** cada etapa foi dimensionada para caber em uma sessão focada de `/executar-etapa`, recomendando `/encerrar` e a abertura de um chat novo e limpo com `/executar-etapa` após a aprovação de cada etapa (usando `/retomar` apenas ao continuar a mesma etapa em outro chat; consulte `/init-projeto` como Torre de Controle).
+* **Estratégia de Testes Preliminares Escolhida:** [Resumo objetivo da opção Modo A ou Modo B escolhida pelo usuário e regra operacional aplicável ao estado atual de `./<nome-do-repositorio>/`.]
 
 ---
 
 ## 2. Mapa Geral das Etapas e Painel de Progresso (Documento Vivo)
-<!-- [Obrigatória] Atualizado ao final de cada etapa ou iteração de ajuste na Fase 3.2 — nenhuma etapa pode iniciar antes de a predecessora estar com status Aprovada. -->
+<!-- [Obrigatória] Atualizado ao final de cada etapa ou iteração de ajuste na Fase 3.2 — nenhuma etapa pode iniciar antes de a predecessora estar com status Aprovada ou Baseline (Já Implementado). -->
 
 | ID | Etapa | Objetivo (Mínimo Funcional) | Dependências | Escopo Principal | Status | Testes Preliminares | Aprovação do Usuário |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| ETP-00 | Fundação e Esqueleto | Setup base, runner de testes e smoke test rodando | — | Setup / `DIR-xx` | Pendente | Pendente | Pendente |
+| ETP-00 | Fundação e Esqueleto *(ou Baseline / Caracterização)* | Pasta `./<nome-do-repositorio>/`, Git isolado, runner de testes e smoke test rodando | — | Setup / `DIR-xx` *(ou `Baseline`)* | Pendente | Pendente | Pendente |
 | ETP-01 | [Nome da Fatia 1] | [Resumo do mínimo funcional] | ETP-00 | `RF-01`, `RN-01`, `TEL-01` | Pendente | Pendente | Pendente |
 | ETP-02 | [Nome da Fatia 2] | [Resumo do mínimo funcional] | ETP-01 | `RF-02`, `RN-02`, `TEL-02` | Pendente | Pendente | Pendente |
 
-*(Legenda de Status: `Pendente` | `Em Execução` | `Aguardando Validação` | `Em Ajuste` | `Aprovada`)*
+*(Legenda de Status: `Baseline (Já Implementado)` | `Pendente` | `Em Execução` | `Aguardando Validação` | `Em Ajuste` | `Aprovada`)*
 
 ### Diagrama de Dependências entre Etapas
 <!-- [Completo — opcional no Enxuto] -->
@@ -45,26 +48,28 @@ flowchart LR
 ## 3. Detalhamento das Etapas e Testes Preliminares
 <!-- [Obrigatória] Repetir o bloco estruturado abaixo para ETP-00 e cada etapa ETP-01..ETP-NN. -->
 
-### ETP-00: Fundação e Esqueleto Executável
-* **Objetivo (Mínimo Funcional):** preparar a estrutura base do projeto segundo o `Docs/TRD.md`, configurar dependências, `.env.example`, lint/build e runner de testes, validando que o projeto sobe sem erros.
+### ETP-00: Fundação e Esqueleto Executável *(ou Estabilização / Caracterização de Baseline em Projetos Convertidos)*
+* **Objetivo (Mínimo Funcional):** preparar a pasta dedicada `./<nome-do-repositorio>/` segundo o `Docs/TRD.md`, inicializar `git init` isolado lá dentro (ignorando `Docs/`, `.agents/`, `AGENTS.md`, `GEMINI.md` e `CLAUDE.md` — ou aplicar a estratégia não-destrutiva do TRD se convertido), configurar dependências, `.gitignore`, `.env.example`, `README.md` técnico, lint/build e runner de testes *(ou testes de caracterização/regressão sobre o `Baseline`, se convertido)*, validando que o projeto sobe sem erros.
 * **Dependências:** nenhuma (`BRD`, `PRD` [quando aplicável] e `TRD` aprovados).
-* **Escopo Técnico Coberto:** estrutura de pastas, configurações de stack (`ADR-xx`), diretrizes de base (`DIR-xx`), configuração inicial de persistência/migrações (se aplicável).
+* **Escopo Técnico Coberto:** pasta `./<nome-do-repositorio>/`, isolamento do Git, estrutura de pastas, configurações de stack (`ADR-xx`), diretrizes de base (`DIR-xx`), configuração inicial de persistência/migrações (se aplicável).
 * **Fora de Escopo nesta Etapa:** telas de negócio, regras `RN-xx` finais e polimento visual.
 * **Entregáveis Técnicos:**
-  * Estrutura de diretórios e arquivos de configuração criados conforme `Docs/TRD.md`;
-  * `.env.example` documentado (sem segredos reais);
-  * Comandos padrão de execução, build, lint e testes funcionando localmente.
+  * Pasta `./<nome-do-repositorio>/` com estrutura de diretórios, `.gitignore`, `README.md` técnico e arquivos de configuração conforme `Docs/TRD.md`;
+  * Repositório Git inicializado isoladamente em `./<nome-do-repositorio>/` (se aplicável), sem rastrear `Docs/` nem `.agents/`;
+  * `.env.example` documentado em `./<nome-do-repositorio>/` (sem segredos reais);
+  * Comandos padrão de execução, build, lint e testes funcionando localmente a partir de `./<nome-do-repositorio>/`.
 * **Testes Preliminares Automatizados (`TP-00.x`):**
 
 | ID | Tipo | Origem | Cenário / Verificação | Entrada / Pré-condição | Resultado Esperado | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| TP-00.1 | Smoke | `TRD` | Build e inicialização da aplicação | Ambiente local configurado | Aplicação inicia sem erros e responde ao healthcheck/comando base | Pendente |
+| TP-00.1 | Smoke | `TRD` | Build e inicialização da aplicação | Ambiente local configurado em `./<nome-do-repositorio>/` | Aplicação inicia sem erros e responde ao healthcheck/comando base | Pendente |
 | TP-00.2 | Smoke | `TRD` | Execução do runner de testes | Suite inicial configurada | Runner executa teste de sanidade com sucesso (exit code 0) | Pendente |
+| TP-00.3 | Smoke | `TRD` | Isolamento do repositório Git *(se usa Git)* | `git status` dentro de `./<nome-do-repositorio>/` | Repositório operacional sem rastrear `Docs/`, `.agents/`, `AGENTS.md`, `GEMINI.md` ou `CLAUDE.md` | Pendente |
 
 * **Roteiro de Validação Manual / Smoke Test do Usuário:**
-  1. Executar o comando local documentado no `Docs/TRD.md` (instalar dependências e iniciar aplicação/CLI).
+  1. Entrar em `./<nome-do-repositorio>/` e executar o comando local documentado no `Docs/TRD.md` (instalar dependências e iniciar aplicação/CLI).
   2. Acessar a rota/tela inicial ou comando base e confirmar resposta limpa sem erros.
-  3. Executar o comando de testes e confirmar execução com sucesso.
+  3. Executar o comando de testes e (se usar Git) verificar `git status` confirmando isolamento da documentação SDD.
 * **Critério de Aprovação da Etapa:** todos os `TP-00.x` passando + aprovação explícita do usuário.
 * **Registro de Execução (preenchido na Fase 3.2):**
   * *Data / Iterações de Ajuste / Arquivos e Evidências dos Testes:* [a preencher]
@@ -116,7 +121,7 @@ flowchart LR
 * **Ciclo Iterativo Focado no MVP:** cada etapa segue `Em Execução` → `Aguardando Validação` → (`Em Ajuste`, se houver falha no mínimo funcional, quantas vezes forem necessárias) → `Aprovada`. O objetivo da iteração de produzir e testar é concluir o **MVP funcional**.
 * **Gate Obrigatório entre Etapas:** nunca iniciar a etapa seguinte sem: (1) testes preliminares + regressão passando; (2) validação manual e "De acordo" explícito do usuário; (3) atualização deste documento e de `Docs/STATUS.md`.
 * **Gestão de Contexto:** ao aprovar cada etapa, recomenda-se executar `/encerrar` e iniciar a próxima etapa em um chat novo e limpo com `/executar-etapa` (usando `/retomar` apenas se precisar continuar a mesma etapa em outro chat; consulte o chat fixo `/init-projeto` para acompanhar o progresso geral).
-* **Estratégia de Versionamento (Git):** [Commit por etapa aprovada | Branch por etapa | Não utiliza Git.]
+* **Estratégia de Versionamento (Git):** repositório isolado em `./<nome-do-repositorio>/` (ignorando `Docs/`, `.agents/`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md` — ou estratégia não-destrutiva do TRD se convertido); disciplina: [Commit por etapa aprovada | Branch por etapa | Não utiliza Git]; **Git sempre transparente sob consulta prévia** (informar branch, merge, arquivos alterados, ausência de segredos, mensagem completa e comandos exatos antes de commitar).
 * **Triagem de Solicitações de Melhoria e Desvios durante a Implantação:**
   * *Bug / falha no mínimo funcional da etapa:* corrige imediatamente (`Em Ajuste`) antes da aprovação.
   * *Lapidação pequena não-bloqueante (`LAP-xx`):* registra na Seção 8 para iteração de lapidação / Fase 3.3 sem atrasar o MVP.
@@ -183,8 +188,9 @@ O MVP funcional será considerado concluído — liberando a execução da **Fas
 <!-- [Obrigatória] -->
 * **Aprovado por:** [Usuário] em YYYY-MM-DD
 * **Sincronização com BRD/PRD/TRD:** Sem alterações necessárias | `Docs/TRD.md` (e/ou `PRD.md`/`BRD.md`) atualizado em YYYY-MM-DD
-* **Ação de Stubs de Teste (Modo B):** Não aplicável (Modo A) | Stubs gerados após aprovação em `[caminho]` | Repositório sem runner — stubs serão gerados no início de cada etapa após `ETP-00` (*Red → Green*)
-* **Próxima etapa:** Execução da `ETP-00` (`executar-etapa` — Fase 3.2)
+* **Fechamento de Conversão (`Docs/CONTEXTO_CONVERSAO.md`):** Não aplicável (Projeto Novo) | Todas as `CONV-xx` de `/plano-implantacao` resolvidas e módulos `Baseline` validados em YYYY-MM-DD
+* **Ação de Stubs de Teste (Modo B):** Não aplicável (Modo A) | Stubs gerados após aprovação em `./<nome-do-repositorio>/[caminho]` | Repositório sem runner — stubs serão gerados no início de cada etapa após `ETP-00` (*Red → Green*)
+* **Próxima etapa:** Abrir chat novo e limpo acionando `/executar-etapa` para a primeira etapa pendente (`ETP-00` ou `ETP-01` — Fase 3.2)
 
 ---
 

@@ -10,9 +10,9 @@ Carregue este recurso sob demanda nos Modos 1 e 2 da skill `init-projeto` para e
 ### Projeto Inicializado — [Nome do Projeto]
 
 * **Perfil SDD:** `Enxuto` | `Completo`
-* **Arquivos personalizados:** `README.md` e `Docs/STATUS.md`
-* **Versionamento Git:** `<Inicializado com .gitignore | Deixado para a etapa técnica>`
-* **Catálogo de Skills Validado (9/9):** `init-projeto`, `spec-brd`, `spec-prd`, `spec-trd`, `plano-implantacao`, `executar-etapa`, `auditoria-qa`, `encerrar`, `retomar`
+* **Arquivos personalizados:** `README.md` (governança SDD) e `Docs/STATUS.md`
+* **Repositório de Código (Isolamento Git):** `<./<nome-do-repositorio>/ | A definir no /spec-trd>` *(o `git init` da aplicação será inicializado isolado dentro dessa subpasta na `ETP-00`, fora de `Docs/` e `.agents/`)*
+* **Catálogo de Skills Validado (10/10):** `init-projeto`, `convert-projeto`, `spec-brd`, `spec-prd`, `spec-trd`, `plano-implantacao`, `executar-etapa`, `auditoria-qa`, `encerrar`, `retomar`
 
 #### Recomendação Importante: Mantenha Este Chat Separado (Torre de Controle)
 Deixe **este chat fixo/separado** durante todo o projeto (dica: renomeie ou fixe esta conversa como **"Torre de Controle — [Nome do Projeto]"**).
@@ -40,20 +40,20 @@ Deixe **este chat fixo/separado** durante todo o projeto (dica: renomeie ou fixe
 ```markdown
 ### Torre de Controle — Andamento de [Nome do Projeto]
 
-* **Perfil SDD:** `<Enxuto | Completo>` | **Sincronizado em:** `YYYY-MM-DD HH:MM`
+* **Perfil SDD:** `<Enxuto | Completo>` | **Repositório de Código:** `<./<nome-do-repositorio>/ | Legado na raiz | A definir no TRD>` | **Sincronizado em:** `YYYY-MM-DD HH:MM`
 * **Fase / Etapa Atual:** `<ex.: Fase 2.2 — Pronto para PRD | Fase 3.2 — ETP-02 Aprovada | Fase 3.3 — Reprovado (Aguardando Correções)>`
 
 #### Progresso das Fases
-* `[x/ ]` **Fase 1** — Setup (`/init-projeto`)
+* `[x/ ]` **Fase 1** — Setup (`/init-projeto`) ou Conversão (`/convert-projeto`)
 * `[x/ ]` **Fase 2.1** — BRD (`Docs/BRD.md`: `<Status>`)
 * `[x/ ]` **Fase 2.2** — PRD (`Docs/PRD.md`: `<Status ou Dispensado>`)
 * `[x/ ]` **Fase 2.3** — TRD (`Docs/TRD.md`: `<Status>`)
-* `[x/ ]` **Fase 3.1** — Plano de Implantação (`Docs/PLANO_IMPLANTACAO.md`: `<Status>`)
+* `[x/ ]` **Fase 3.1** — Plano de Implantação (`Docs/PLANO_IMPLANTACAO.md`: `<Status ou N/A até Auditoria de Baseline>`)
 * `[x/ ]` **Fase 3.2** — Execução Iterativa (`<X/Y etapas ETP-xx aprovadas>`)
 * `[x/ ]` **Fase 3.3** — Auditoria QA (`<Último Veredito ou Pendente>`)
 
 #### Pendências, Bloqueios e Radar
-* **Bloqueios abertos:** `<ex.: Nenhum | BRD/PEN-01 (Bloqueante) | 2 testes Red da auditoria YYYY-MM-DD>`
+* **Bloqueios abertos:** `<ex.: Nenhum | BRD/PEN-01 (Bloqueante) | CONV-01 | QA/BUG-01, QA/VUL-01 (2 testes Red)>`
 * **Fila de Melhorias Futuras (`MEL-xx`):** `<N itens registrados para avaliar após o MVP>`
 
 #### Próxima Etapa Recomendada: `<Nome da Fase / Skill>`
@@ -77,14 +77,15 @@ Use esta matriz para montar o handoff exato do Modelo 2:
 
 | Próxima Skill | Papel (Persona) | Regra de Abertura no Novo Chat | Checklist de Prontidão para o Usuário |
 | :--- | :--- | :--- | :--- |
-| **`/spec-brd`** | Analista de Negócios / Requisitos | **Novo chat → `/spec-brd`** *(ou `/retomar` se BRD já está `Em Revisão`)* | Ter clareza da dor atual, perfis de usuário, principais regras/exceções e do que fica fora do MVP. |
+| **`/convert-projeto`** | Analista de Descoberta (*Brownfield*) | **Chat inicial de conversão → `/convert-projeto`** *(antes de `spec-brd` em projetos existentes)* | Saber se o projeto está em andamento ou em produção, quais pastas/docs antigos são confiáveis ou obsoletos e se deseja manter `README.md` intacto. |
+| **`/spec-brd`** | Analista de Negócios / Requisitos | **Novo chat → `/spec-brd`** *(ou `/retomar` se BRD já está `Em Revisão`)* | Ter clareza da dor atual, perfis de usuário, principais regras/exceções e do que fica fora do MVP *(em projetos convertidos, revisar inferências de `Docs/CONTEXTO_CONVERSAO.md`)*. |
 | **`/spec-prd`** | Product Owner (PO) | **Novo chat → `/spec-prd`** *(após BRD `Aprovado`)* | Saber o canal desejado (web, mobile, CLI, API), os fluxos principais de uso e o que é indispensável na v1. |
-| **`/spec-trd`** | Arquiteto / Analista de Sistemas | **Novo chat → `/spec-trd`** *(após BRD + PRD `Aprovado` ou dispensa formal)* | Saber onde pretende rodar/hospedar, restrições de custo/ambiente e se tem preferência de tecnologia (ou se prefere recomendação didática). |
-| **`/plano-implantacao`** | Tech Lead Consultivo | **Novo chat → `/plano-implantacao`** *(após TRD `Aprovado`)* | Saber qual fluxo gostaria de ver funcionando mais cedo, se prefere testes Modo A (documental) ou Modo B (TDD) e qual estratégia de Git adotar. |
-| **`/executar-etapa`** *(nova `ETP-xx`)* | Desenvolvedor Sênior SDD | **Novo chat → `/executar-etapa`** *(1 chat limpo por etapa `ETP-xx`)* | Estar pronto para validar o Micro-Plano antes do código e testar o roteiro manual ao final da etapa. |
+| **`/spec-trd`** | Arquiteto / Analista de Sistemas | **Novo chat → `/spec-trd`** *(após BRD + PRD `Aprovado` ou dispensa formal)* | Saber onde pretende rodar/hospedar, restrições de custo/ambiente, preferência de tecnologia e confirmar o nome/layout da pasta isolada `./<nome-do-repositorio>/`. |
+| **`/plano-implantacao`** | Tech Lead Consultivo | **Novo chat → `/plano-implantacao`** *(após TRD `Aprovado`, em remediações pós-auditoria ou `Auditoria de Baseline` sem plano)* | Saber qual fluxo gostaria de ver funcionando mais cedo, se prefere testes Modo A (documental) ou Modo B (TDD) e qual estratégia de Git adotar dentro de `./<nome-do-repositorio>/`. |
+| **`/executar-etapa`** *(nova `ETP-xx`)* | Desenvolvedor Sênior SDD | **Novo chat → `/executar-etapa`** *(1 chat limpo por etapa `ETP-xx`)* | Estar pronto para validar o Micro-Plano antes do código e testar o roteiro manual ao final da etapa (código e Git operam isolados em `./<nome-do-repositorio>/`). |
 | **`/executar-etapa`** *(etapa em andamento)* | Desenvolvedor Sênior SDD | **Novo chat → `/retomar` → `/executar-etapa`** | Recuperar a última sessão em `Docs/sessoes/` antes de retomar ajustes (`Em Ajuste` / `Em Execução`). |
-| **`/executar-etapa`** *(correção pós-auditoria)* | Desenvolvedor Sênior SDD | **Novo chat → `/executar-etapa`** informando relatório e IDs (`BUG-xx`, `VUL-xx`, `UX-xx`, `TST-xx`) | Conferir no relatório de `Docs/auditorias/` quais IDs foram direcionados ao Grupo 3 (correção pontual sem ajuste no plano). |
-| **`/auditoria-qa`** | Auditor Independente (QA/Sec/UX) | **Novo chat → `/auditoria-qa`** *(Pós-MVP, Parcial ou Re-auditoria)* | Confirmar se o ambiente local está pronto para rodar testes/build (e preview/browser, se houver UI) e validar o Plano de Auditoria. |
+| **`/executar-etapa`** *(correção pós-auditoria)* | Desenvolvedor Sênior SDD | **Novo chat → `/executar-etapa`** informando relatório e IDs (`BUG-xx`, `VUL-xx`, `UX-xx`, `TST-xx` — Modelo 1B) | Conferir no relatório de `Docs/auditorias/` quais IDs foram direcionados ao Grupo 3 (somente quando já existe `Docs/PLANO_IMPLANTACAO.md`). |
+| **`/auditoria-qa`** | Auditor Independente (QA/Sec/UX) | **Novo chat → `/auditoria-qa`** *(4 modos: Pós-MVP, Parcial, Auditoria de Baseline ou Re-auditoria)* | Confirmar se o ambiente em `./<nome-do-repositorio>/` está pronto para rodar testes/build (e preview/browser, se houver UI) e validar o Plano de Auditoria. |
 
 ---
 

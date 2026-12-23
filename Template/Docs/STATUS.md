@@ -6,19 +6,21 @@
 
 ## 1. Metadados do Projeto
 
-* **Nome do Projeto:** `[A preencher no /init-projeto]`
-* **Ideia Central:** `[1 a 2 frases — a preencher no /init-projeto]`
+* **Nome do Projeto:** `[A preencher no /init-projeto ou /convert-projeto]`
+* **Origem do Projeto:** `[Novo (/init-projeto) | Existente — Em andamento (/convert-projeto) | Existente — Em produção (/convert-projeto)]`
+* **Ideia Central:** `[1 a 2 frases — a preencher na Fase 1]`
 * **Perfil SDD:** `[Enxuto | Completo]`
 * **Data de Criação:** `YYYY-MM-DD`
 * **Última Atualização:** `YYYY-MM-DD HH:MM`
-* **Versionamento Git:** `[Não configurado | Configurado — estratégia a definir no Plano]`
-* **Fase / Etapa Atual:** `Fase 1 — Aguardando Inicialização (/init-projeto)`
+* **Repositório / Pasta do Código:** `[./<nome-do-repositorio>/ — a confirmar no /spec-trd | Legado na raiz — a alinhar no /spec-trd]`
+* **Versionamento Git:** `[Isolado em ./<nome-do-repositorio>/ — a inicializar na ETP-00 | Legado na raiz — a alinhar no /spec-trd]`
+* **Fase / Etapa Atual:** `Fase 1 — Aguardando Inicialização (/init-projeto ou /convert-projeto)`
 
 ---
 
 ## 2. Mapa de Progresso das Fases
 
-* [ ] **Fase 1:** Setup e Inicialização (`/init-projeto` — Chat Fixo Consultor)
+* [ ] **Fase 1:** Setup (`/init-projeto` — Chat Fixo Consultor) ou Conversão (`/convert-projeto` para projetos existentes)
 * [ ] **Fase 2.1:** Levantamento de Negócio — BRD (`/spec-brd`)
 * [ ] **Fase 2.2:** Especificação de Produto — PRD (`/spec-prd` ou dispensa formal no Enxuto)
 * [ ] **Fase 2.3:** Especificação Técnica — TRD (`/spec-trd`)
@@ -33,7 +35,8 @@
 
 | Artefato | Skill / Papel | Status | Versão / Data | Observação |
 | :--- | :--- | :--- | :--- | :--- |
-| `README.md` | `/init-projeto` (Consultor) | Pendente | — | Personalizar na Fase 1 |
+| `README.md` | `/init-projeto` (Consultor) | Pendente | — | Personalizar na Fase 1 *(ou preservar intacto se convertido)* |
+| `Docs/CONTEXTO_CONVERSAO.md` | `/convert-projeto` (Descoberta) | N/A *(somente projetos existentes)* | — | Dossiê de engenharia reversa não-destrutiva |
 | `Docs/BRD.md` | `/spec-brd` (Analista de Negócios) | Pendente | — | Pré-requisito para PRD e TRD |
 | `Docs/PRD.md` | `/spec-prd` (Product Owner) | Pendente | — | Obrigatório (ou `Dispensado` no Enxuto conforme BRD §§8.4 e 13) |
 | `Docs/TRD.md` | `/spec-trd` (Arquiteto / Analista) | Pendente | — | Pré-requisito para Plano e Código |
@@ -61,14 +64,14 @@
 
 ## 6. Pendências e Bloqueios Abertos
 
-*(Qualificar pendências de especificação com o documento de origem: `BRD/PEN-01`, `PRD/PEN-01`, `TRD/PEN-01`, `PLANO/PEN-01`; achados de auditoria com `DOC-xx`, `BUG-xx`, `VUL-xx`, `UX-xx`, `TST-xx`.)*
+*(Qualificar pendências com o documento/origem para evitar colisões: `BRD/PEN-01`, `PRD/PEN-01`, `TRD/PEN-01`, `PLANO/PEN-01`, `CONV-01`, `QA/BUG-01`, `QA/VUL-01`, `QA/UX-01`, `QA/DOC-01`.)*
 
-* [ ] Executar `/init-projeto` para inicializar o projeto e validar o ambiente.
+* [ ] Executar `/init-projeto` (projeto novo) ou `/convert-projeto` (projeto já existente) para iniciar o projeto e validar o ambiente.
 
 ---
 
 ## 7. Última Sessão e Próximo Passo Imediato
 
 * **Última Sessão Salva:** `Nenhuma sessão registrada ainda`
-* **Próxima Ação Recomendada:** Executar `/init-projeto` neste chat inicial (que deverá ser mantido separado como seu **Chat Consultor / Torre de Controle** durante todo o projeto).
-* **Próximo Comando Pronto:** `/init-projeto`
+* **Próxima Ação Recomendada:** Executar `/init-projeto` (projeto novo — mantendo este chat separado como **Torre de Controle**) ou `/convert-projeto` (se estiver convertendo um projeto já existente).
+* **Próximo Comando Pronto:** `/init-projeto` *(ou `/convert-projeto` para projeto existente)*

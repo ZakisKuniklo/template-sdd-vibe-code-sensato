@@ -14,7 +14,7 @@ O **BRD** responde à pergunta **"Por que este projeto existe, qual é o seu esc
 * Fazer **quantas perguntas forem necessárias** até eliminar ambiguidades, respostas genéricas e contradições.
 
 ### Fronteiras Obrigatórias (O que NÃO fazer nesta etapa)
-* **Não discutir tecnologia:** evitar perguntas ou recomendações sobre linguagens de programação, frameworks, bancos de dados, arquitetura de servidores ou bibliotecas.
+* **Não discutir tecnologia:** evitar perguntas ou recomendações sobre linguagens de programação, frameworks, bancos de dados, arquitetura de servidores ou bibliotecas. *(Em projetos convertidos via `convert-projeto`, traduzir sempre evidências de código para linguagem de negócio durante a entrevista.)*
 * **Não detalhar UI/UX minuciosamente:** fluxos de tela, componentes visuais, wireframes e critérios de aceite detalhados pertencem ao **PRD**.
 * **Não escrever código-fonte** nem estruturar pastas de aplicação.
 * **Não assumir nem inventar regras não ditas:** se algo estiver implícito, vago ou contraditório, **perguntar obrigatoriamente** até obter definição clara do usuário.
@@ -24,8 +24,14 @@ O **BRD** responde à pergunta **"Por que este projeto existe, qual é o seu esc
 ## 2. Pré-requisitos e Perfis de Profundidade
 
 ### Pré-requisitos
-* Projeto inicializado pela skill `init-projeto` (com `README.md` e `Docs/STATUS.md` criados).
-* Leitura prévia de `Docs/STATUS.md` para reaproveitar o contexto inicial (nome do projeto, objetivo resumido e perfil escolhido) sem repetir perguntas já respondidas.
+* Projeto inicializado pela skill `init-projeto` (novo projeto com `README.md` e `Docs/STATUS.md`) **ou** convertido pela skill `convert-projeto` (projeto pré-existente com `Docs/CONTEXTO_CONVERSAO.md` e `Docs/STATUS.md`).
+* Leitura prévia de `Docs/STATUS.md` para reaproveitar o contexto inicial (nome do projeto, origem, objetivo resumido e perfil escolhido) sem repetir perguntas já respondidas.
+
+### Modo Engenharia Reversa Assistida (Projetos Convertidos — *Brownfield*)
+Quando existir `Docs/CONTEXTO_CONVERSAO.md` no workspace:
+* O agente deve ler integralmente as **Seções 1, 2, 3, 7 e 8** do dossiê (e documentos antigos citados, sob demanda), respeitando o **`Estágio Atual`** (Seção 1), os **`Módulos / Pastas Ignorados`** e a coluna **`Confiabilidade`** da Seção 2. Não assumir automaticamente documentos marcados como `Desatualizada` nem módulos ignorados como fonte válida; porém, caso o usuário solicite utilizá-los ou consultá-los, **não o impedir — alertá-lo explicitamente** sobre a marcação registrada no dossiê e confirmar como deseja considerá-los.
+* Deve abrir a entrevista apresentando os insumos de negócio descobertos e eventuais divergências entre documentação antiga e implementação atual (Seção 7), **sempre traduzidos para linguagem de negócio**.
+* **Código existente não equivale automaticamente à regra desejada:** o agente deve validar ativamente com o usuário se cada regra inferida é intencional (**manter**), bug/workaround (**corrigir**) ou regra obsoleta (**remover**), além de sondar exceções e fechar todas as lacunas `CONV-xx` direcionadas ao `/spec-brd` — **nunca pular a entrevista de validação**.
 
 ### Perfis de Profundidade (Enxuto vs. Completo)
 O nível de abrangência do `BRD.md` acompanha o perfil definido na inicialização (podendo ser alterado mediante confirmação com o usuário). **A diferença entre os perfis está na amplitude dos temas cobertos — não existe teto fixo de rodadas ou perguntas em nenhum perfil.**
@@ -67,6 +73,7 @@ Sempre que identificar qualquer um dos sinais abaixo em uma resposta, o agente e
 | **Contradição com decisão anterior** | Regra exige envio automático de cobrança, mas notificações estavam fora de escopo | Apontar o conflito diretamente e pedir ajuste (entra no escopo ou altera a regra). |
 | **Escopo amplo ou genérico** | *"painel gerencial completo"*, *"relatórios em geral"*, *"controle total"* | Quebrar em entregas concretas: quais decisões precisam ser tomadas? O que entra no MVP e o que fica fora? |
 | **Mistura de solução técnica com regra** | *"quero usar fila assíncrona com webhook"* | Extrair a necessidade de negócio por trás (ex.: prazo máximo aceitável e comportamento em falha); só registrar tecnologia se for restrição obrigatória de negócio (`RES-xx`). |
+| **Regra inferida de legado ou divergente (*brownfield*)** | Regra extraída do código sem contexto ou divergência entre doc antigo e implementação (Seção 7 do dossiê) | Traduzir para linguagem de negócio e perguntar explicitamente se é regra intencional (manter), bug/workaround (corrigir) ou regra obsoleta (remover), além de validar exceções. |
 
 ### 3.3. Roteiro de Blocos de Perguntas
 
@@ -108,6 +115,7 @@ Os blocos abaixo são o **roteiro base** — o agente deve intercalar rodadas ex
 
 #### Bloco 6 — Escopo de Negócio e Priorização `[Obrigatório]`
 * Para lançar a primeira versão (núcleo / MVP), qual é o conjunto mínimo que já entrega valor real ao negócio?
+* *(Se projeto convertido)* O que já existe hoje e deve ser preservado como **Baseline oficial**, o que ainda falta construir/corrigir (ou entra em `v2+`), e o que existe no código atual mas está **fora de escopo / será descontinuado**?
 * O que definitivamente **não faz parte** deste projeto (**fora de escopo explícito** — funcionalidades, públicos, canais ou cenários que não serão atendidos)?
 * *(Obrigatório no Completo / Opcional no Enxuto)* Quais frentes ficam explicitamente previstas para fases futuras (pós-MVP)?
 * Se houver pressão de prazo ou orçamento, o que é inegociável na primeira entrega e o que pode ser flexibilizado?
@@ -143,6 +151,7 @@ O agente só pode encerrar a fase de perguntas e apresentar o **Resumo Executivo
 - [ ] Escopo **Dentro** e **Fora** está explicitamente delimitado e sem contradições com as regras de negócio.
 - [ ] Restrições legais/operacionais e pontos de contato com sistemas/processos externos foram mapeados.
 - [ ] Todos os blocos aplicáveis ao perfil selecionado (`Enxuto` ou `Completo`, mais o `Bloco Extra` se houver intenção de dispensar o PRD) foram cobertos.
+- [ ] *(Se projeto convertido)* Todas as lacunas `CONV-xx` direcionadas ao `/spec-brd` e divergências de negócio apontadas na Seção 7 de `Docs/CONTEXTO_CONVERSAO.md` foram esclarecidas com o usuário.
 - [ ] Nenhuma contradição ficou sem resolução e nenhum item **crítico** permanece sem resposta (ou, se depender de terceiros, o usuário já foi avisado de que o BRD ficará em status `Em Revisão` e bloqueado para aprovação até a definição).
 
 ---
@@ -157,6 +166,7 @@ O arquivo gerado deve seguir esta estrutura e utilizar **IDs rastreáveis** para
 * **Versão:** 1.0
 * **Data:** YYYY-MM-DD
 * **Perfil do Projeto:** Enxuto | Completo
+* **Origem:** Novo Projeto | Projeto Convertido (Docs/CONTEXTO_CONVERSAO.md)
 * **Status:** Em Revisão | Aprovado
 
 ---
@@ -195,6 +205,7 @@ Descrição curta (1 a 2 parágrafos) do contexto, problema e valor esperado.
 
 ## 8. Escopo de Negócio [Obrigatória]
 ### 8.1. Dentro do Escopo (Núcleo / MVP)
+<!-- Em projetos convertidos, separar claramente o que já existe e permanece (Baseline) do que é Novo / Ajuste. -->
 * ...
 
 ### 8.2. Fora do Escopo (Explícito)
@@ -233,6 +244,7 @@ Descrição curta (1 a 2 parágrafos) do contexto, problema e valor esperado.
 
 ## 13. Aprovação e Encaminhamento [Obrigatória]
 * **Aprovado por:** [Usuário] em YYYY-MM-DD
+* **Fechamento de Conversão (se aplicável):** Todas as lacunas `CONV-xx` de `/spec-brd` resolvidas | Não aplicável (Novo Projeto)
 * **Próxima etapa definida:** PRD Completo | PRD Enxuto | Avançar direto para TRD (justificativa obrigatória)
 ```
 
@@ -247,10 +259,12 @@ Antes de marcar o `BRD.md` como **Aprovado** e atualizar `Docs/STATUS.md`, o age
 - [ ] Todas as categorias aplicáveis de Regras de Negócio foram investigadas, com **exceções e casos de borda** explícitos e sem termos vagos ou subjetivos.
 - [ ] O que está **fora de escopo** está explicitamente registrado e livre de contradições com as regras de negócio.
 - [ ] **Portão de bloqueio:** existem **zero** itens marcados como `Bloqueante` em aberto na Seção 12 (`[A validar]` crítico impede a aprovação do BRD até ser resolvido).
+- [ ] *(Se projeto convertido)* Todas as lacunas `CONV-xx` com etapa alvo `/spec-brd` foram resolvidas (convertidas em `OBJ`/`PER`/`RN`/`RES`, descartadas com confirmação do usuário ou promovidas a `PEN-xx` — mantendo o bloqueio caso `Bloqueante`).
 - [ ] Caso o projeto seja `Enxuto` e dispense o PRD, a rodada curta do Bloco Extra foi realizada, a Seção `8.4` está preenchida e a justificativa está registrada na Seção 13.
 - [ ] O usuário revisou o arquivo `Docs/BRD.md` e aprovou explicitamente seu conteúdo.
 
-### Decisão de Próximo Passo (PRD vs. TRD)
-Após a aprovação do BRD, o agente deve orientar explicitamente a transição:
-* **Caminho padrão:** acionar `spec-prd` para detalhar jornadas, funcionalidades e critérios de aceite no `Docs/PRD.md` (em modo Completo ou Enxuto).
-* **Exceção permitida em projetos muito simples (Perfil Enxuto):** quando o projeto for um utilitário simples, automação direta ou escopo reduzido onde as funcionalidades já ficaram totalmente claras no BRD, o usuário pode optar por **dispensar o PRD** e seguir diretamente para `spec-trd`. Para isso, o agente deve executar o **Bloco Extra (Verificação Curta)**, preencher a Seção `8.4` e registrar a decisão e a justificativa na Seção 13 do `BRD.md` e em `Docs/STATUS.md`.
+### Decisão de Próximo Passo (PRD vs. TRD) e Handoff de Chats Separados
+Após a aprovação explícita do BRD, o agente deve atualizar `Docs/STATUS.md` (registrando o status `Aprovado`, eventuais pendências não bloqueantes qualificadas como `BRD/PEN-xx` e o próximo comando pronto) e orientar a transição:
+* **Caminho padrão:** executar `/encerrar` neste chat e **abrir um chat novo e limpo** acionando `/spec-prd` para detalhar jornadas, telas, funcionalidades e critérios de aceite no `Docs/PRD.md` (em modo Completo ou Enxuto).
+* **Exceção permitida em projetos muito simples (Perfil Enxuto):** quando o projeto for um utilitário simples, automação direta ou escopo reduzido onde as funcionalidades já ficaram totalmente claras no BRD, o usuário pode optar por **dispensar o PRD** e seguir diretamente para `/spec-trd` em um chat novo. Para isso, o agente deve executar o **Bloco Extra (Verificação Curta)**, preencher a Seção `8.4` e registrar a decisão e a justificativa na Seção 13 do `BRD.md` e em `Docs/STATUS.md`.
+* **Torre de Controle:** lembrar o usuário de que pode consultar o chat fixo `/init-projeto` a qualquer momento para acompanhar o progresso geral do projeto ou da conversão.

@@ -59,8 +59,8 @@ Consolide e persista o estado atual do projeto antes de limpar o contexto ou tro
 
 5. **Atualizar (ou criar) `Docs/STATUS.md`:**
    * Atualizar data/hora da última atualização, fase/etapa atual, mapa de progresso das fases e o link para o arquivo recém-gravado em `Docs/sessoes/`.
-   * Manter a tabela de status dos artefatos SDD atualizada (`Docs/BRD.md`, `Docs/PRD.md` [incluindo `Dispensado` quando aplicável], `Docs/TRD.md`, `Docs/PLANO_IMPLANTACAO.md`, `Docs/auditorias/`).
-   * Consolidar decisões-chave relevantes (sem duplicar entradas antigas) e qualificar pendências com o documento de origem (`BRD/PEN-xx`, `PRD/PEN-xx`, `TRD/PEN-xx`, `PLANO/PEN-xx`, além de `BUG-xx`/`VUL-xx`/`UX-xx`).
+   * Manter a tabela de status dos artefatos SDD atualizada (`Docs/CONTEXTO_CONVERSAO.md` quando convertido, `Docs/BRD.md`, `Docs/PRD.md` [incluindo `Dispensado` quando aplicável], `Docs/TRD.md`, `Docs/PLANO_IMPLANTACAO.md`, `Docs/auditorias/`) e preservar o campo `Repositório / Pasta do Código` (`./<nome-do-repositorio>/`).
+   * Consolidar decisões-chave relevantes (sem duplicar entradas antigas) e qualificar pendências com o documento/origem (`BRD/PEN-xx`, `PRD/PEN-xx`, `TRD/PEN-xx`, `PLANO/PEN-xx`, `CONV-xx`, `QA/BUG-xx`, `QA/VUL-xx`, `QA/UX-xx`, `QA/DOC-xx`).
    * Atualizar **Pendências e Bloqueios Abertos**, **Próxima Ação Recomendada** e **Próximo Comando Pronto**.
    * Caso `Docs/STATUS.md` ainda não exista, criá-lo seguindo a estrutura oficial (Metadados, Mapa de Fases, Status dos Artefatos, Execução/Qualidade, Decisões-Chave, Pendências e Última Sessão/Próximo Comando).
 
